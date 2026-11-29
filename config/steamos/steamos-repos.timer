@@ -1,0 +1,9 @@
+[Unit]
+Description=Update Valve SteamOS aarch64 pacman databases daily
+
+[Timer]
+OnCalendar=daily
+Persistent=true
+
+[Install]
+WantedBy=timers.target

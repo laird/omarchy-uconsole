@@ -1,0 +1,8 @@
+[Unit]
+Description=Refresh Valve SteamOS aarch64 pacman databases
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/libexec/refresh-steamos-repos
