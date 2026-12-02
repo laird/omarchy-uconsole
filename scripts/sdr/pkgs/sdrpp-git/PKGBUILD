@@ -5,7 +5,7 @@
 _pkgname=sdrpp
 pkgname="$_pkgname-git"
 pkgver=1.0.4.r0
-pkgrel=1
+pkgrel=2
 pkgdesc="The bloat-free SDR receiver (aarch64 build)"
 arch=(aarch64)
 url="https://www.sdrpp.org/"
@@ -23,6 +23,12 @@ pkgver() {
 	git -C $_pkgname describe --long --tags --exclude nightly | sed 's/\([^-]*-\)g/r\1/;s/-/./g'
 }
 
+prepare() {
+	# The RtAudio sink can hang during startup with PipeWire's ALSA plugin.
+	sed -i 's/\(\["Audio Sink"\] = \)"audio_sink"/\1"new_portaudio_sink"/; s/\(\["fftSize"\] = \)65536/\18192/' \
+		"$_pkgname/core/src/core.cpp"
+}
+
 build() {
 	cmake -B build -S $_pkgname \
 		-DCMAKE_BUILD_TYPE=Release \
@@ -32,11 +38,12 @@ build() {
 		-DOPT_BUILD_BLADERF_SOURCE=ON \
 		-DOPT_BUILD_LIMESDR_SOURCE=ON \
 		-DOPT_BUILD_SOAPY_SOURCE=ON \
+		-DOPT_BUILD_AUDIO_SINK=OFF \
 		-DOPT_BUILD_NEW_PORTAUDIO_SINK=ON \
 		-DOPT_BUILD_M17_DECODER=ON \
 		-DOPT_BUILD_DISCORD_PRESENCE=OFF \
 		-DCMAKE_POLICY_VERSION_MINIMUM=3.5
-	make -C build -j"$(nproc)"
+	make -C build
 }
 
 package() {

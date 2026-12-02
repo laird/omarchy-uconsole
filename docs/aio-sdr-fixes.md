@@ -55,6 +55,14 @@ sudo systemctl disable --now systemd-networkd.service systemd-networkd.socket \
 sudo reboot
 ```
 
+### Offline time sync with gpsd and chrony (optional)
+
+When operating without network NTP, [`config/aio-v2/gpsd`](../config/aio-v2/gpsd)
+and [`config/aio-v2/chrony.conf`](../config/aio-v2/chrony.conf) configure `gpsd`
+to poll `/dev/ttyS0` immediately (`-n`) and `chronyd` to lock system time and
+`/dev/rtc0` from GPSD shared memory (`SHM 0`) with online NTP pools preferred when
+reachable.
+
 ---
 
 ## 2. GPIO without root

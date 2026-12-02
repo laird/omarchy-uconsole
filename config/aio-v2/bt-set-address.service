@@ -3,6 +3,8 @@
 Description=CM4 Bluetooth: unique address, and headset (SCO) audio over HCI
 After=bluetooth.service sys-subsystem-bluetooth-devices-hci0.device
 Requires=bluetooth.service
+ConditionPathExists=/sys/class/bluetooth/hci0
+ConditionPathExists=/sys/class/net/wlan0
 
 [Service]
 Type=oneshot

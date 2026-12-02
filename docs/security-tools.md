@@ -8,6 +8,10 @@ it is not thousands of tools you will never open on a 5 inch screen.
 sudo pacman -S --needed $(tr '\n' ' ' < scripts/security-packages.txt)
 ```
 
+Or run [`scripts/install-sec-tools.sh`](../scripts/install-sec-tools.sh), which
+reads [`scripts/security-packages.txt`](../scripts/security-packages.txt) directly
+and links `/usr/local/bin/exiftool` when installed.
+
 ## What you get
 
 | Area | Tools |

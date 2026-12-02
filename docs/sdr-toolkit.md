@@ -30,18 +30,20 @@ pipx install PyGPSClient
 shows you the bitstream, and helps you work out the encoding — the job you would
 otherwise take to a much bigger machine.
 
-## SDR++ does not build on ARM
+## Building ARM64 SDR packages
 
-The obvious choice, and the one the AIO vendor forks as `sdrpp-brown`, is not
-installable here. The AUR `sdrpp-git` PKGBUILD declares `x86_64` only:
+The repository includes aarch64 recipes in
+[`scripts/sdr/pkgs/`](../scripts/sdr/pkgs/) (`sdrpp-git` defaults to PortAudio
+for PipeWire and a smaller FFT for the CM4, `meshtasticd-bin` includes full
+shared-library dependencies, and `yaml-cpp08-compat` repackages the Debian 13
+`libyaml-cpp.so.0.8` binary that `meshtasticd` links against).
 
-```
-==> ERROR: sdrpp-git is not available for the 'aarch64' architecture.
-```
-
-`gqrx` covers the same receiver role. If you specifically want SDR++, you would
-have to patch the PKGBUILD's `arch` array and fix whatever the build then hits,
-which upstream has not done for a reason.
+On an x86_64 build host, [`scripts/sdr/host-build-packages`](../scripts/sdr/host-build-packages)
+builds an Arch Linux ARM sysroot and cross-compiles or repackages `direwolf`,
+`gpredict`, `sdrpp-git`, `meshtasticd-bin`, `yaml-cpp08-compat`, and
+`libglycin-warmup.so` natively (and checks the resulting ELFs against the sysroot
+with `qemu-aarch64`), avoiding ~2-hour native/emulated VM compiles. See
+[ARM SDR fixes](aio-sdr-fixes.md#sdr) for native build notes.
 
 ## Not available for aarch64
 

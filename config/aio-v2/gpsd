@@ -1,0 +1,6 @@
+# ClockworkPi uConsole AIO V2 GPS (/dev/ttyS0) and USB GPS hotplug.
+# -n polls immediately so chrony can sync time offline without a client connected.
+START_DAEMON="true"
+USBAUTO="true"
+DEVICES="/dev/ttyS0"
+GPSD_OPTIONS="-n"
